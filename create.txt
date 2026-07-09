@@ -1,0 +1,511 @@
+prompt TABLE CREATION START
+
+CREATE TABLE Person (
+    PersonID VARCHAR2(30) PRIMARY KEY,
+    Name VARCHAR2(100) NOT NULL,
+    Contact_no VARCHAR2(15) NOT NULL,
+    Gender VARCHAR2(10) NOT NULL CONSTRAINT check_gender CHECK (Gender IN ('MALE', 'FEMALE')),
+    Nationality VARCHAR2(50) NOT NULL
+);
+
+CREATE TABLE Retail_Outlet (
+    OutletID VARCHAR2(30) PRIMARY KEY,
+    RetailCode VARCHAR2(20) NOT NULL UNIQUE,
+    OutletName VARCHAR2(50) NOT NULL,
+    OutletStatus VARCHAR2(20) NOT NULL CONSTRAINT check_outlet_status CHECK (OutletStatus IN ('OPEN', 'CLOSED')),
+    City VARCHAR2(50) NOT NULL,
+    State VARCHAR2(50) NOT NULL,
+    SecurityLevel VARCHAR2(20),
+    Building_Type VARCHAR2(20),
+    LandmarkNear VARCHAR2(50),
+    StorageInfo VARCHAR2(255) NOT NULL
+);
+
+CREATE TABLE Gas_Supplier (
+    SupplierID VARCHAR2(30) PRIMARY KEY,
+    BizregNo VARCHAR2(20) NOT NULL UNIQUE,
+    Supplier_Type VARCHAR2(30) NOT NULL,
+    LoyaltyType VARCHAR2(20) NOT NULL,
+    SupplyStatus VARCHAR2(20) NOT NULL,
+    QualityGrade VARCHAR2(20) CONSTRAINT check_quality CHECK (QualityGrade IN ('GOOD', 'BAD')),
+    Warehouse_loc VARCHAR2(30) NOT NULL,
+    OfficePhone VARCHAR2(20) NOT NULL,
+    BankAcc NUMBER NOT NULL,
+    SupplyFrequency VARCHAR2(20) NOT NULL
+);
+
+CREATE TABLE Operational_Asset (
+    AssetID VARCHAR2(30) PRIMARY KEY,
+    OperationNo VARCHAR2(20) NOT NULL UNIQUE,
+    OverallStatus VARCHAR2(20) NOT NULL CONSTRAINT check_asset_status CHECK (OverallStatus IN ('Active', 'Inactive', 'Maintenance')),
+    PriorityLevel VARCHAR2(20) NOT NULL CONSTRAINT check_asset_priority CHECK (PriorityLevel IN ('Low', 'Medium', 'High'))
+);
+
+CREATE TABLE Customer (
+    CustomerID VARCHAR2(30) PRIMARY KEY,
+    AccountType VARCHAR2(30) NOT NULL,
+    Membership_Type VARCHAR2(30) NOT NULL,
+    LoyaltyPoints NUMBER NOT NULL,
+    PreferredLanguage VARCHAR2(30) NOT NULL,
+    Service_Priority VARCHAR2(30) NOT NULL,
+    TotalSpent DECIMAL(10,2) NOT NULL,
+    Occupation VARCHAR2(50),
+    HouseType VARCHAR2(20),
+    ReferralSource VARCHAR2(50),
+    PersonID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_cust_pers FOREIGN KEY (PersonID) REFERENCES Person(PersonID)
+);
+
+CREATE TABLE Delivery (
+    DeliveryID VARCHAR2(30) PRIMARY KEY,
+    DOID VARCHAR2(30) NOT NULL UNIQUE,
+    DeliveryPriority VARCHAR2(20) NOT NULL,
+    VehicleType VARCHAR2(30) NOT NULL,
+    CylinderCount NUMBER NOT NULL,
+    Proof_of_Delivery VARCHAR2(50) NOT NULL,
+    DeliveryRemark VARCHAR2(255),
+    TotalWeight DECIMAL(10,2) NOT NULL,
+    Destination VARCHAR2(50) NOT NULL,
+    GPS_status VARCHAR2(20),
+    SupplierID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_del_supp FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier(SupplierID)
+);
+
+CREATE TABLE Purchase_Order (
+    POID VARCHAR2(30) PRIMARY KEY,
+    RefNo NUMBER NOT NULL UNIQUE,
+    BillingCompany VARCHAR2(50) NOT NULL,
+    TransportMethod VARCHAR2(20) NOT NULL,
+    Procurement_Type VARCHAR2(30) NOT NULL,
+    FinalOutcome VARCHAR2(20) NOT NULL,
+    PaymentTerms VARCHAR2(20) NOT NULL,
+    OrderChannel VARCHAR2(20) NOT NULL,
+    FollowUpStatus VARCHAR2(40) NOT NULL,
+    OutletID VARCHAR2(30) NOT NULL,
+    CustomerID VARCHAR2(30) NOT NULL,
+    SupplierID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_po_out FOREIGN KEY (OutletID) REFERENCES Retail_Outlet(OutletID),
+    CONSTRAINT fk_po_cust FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID),
+    CONSTRAINT fk_po_supp FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier(SupplierID)
+);
+
+
+CREATE TABLE Transaction_Item (
+    ItemID VARCHAR2(30) PRIMARY KEY,
+    LineNo NUMBER NOT NULL,
+    taxCategory VARCHAR2(20) NOT NULL,
+    QtySold NUMBER NOT NULL,
+    UnitPrice DECIMAL(10,2) NOT NULL,
+    DiscountType VARCHAR2(10) NOT NULL,
+    Subtotal DECIMAL(10,2) NOT NULL,
+    BundlingStyle VARCHAR2(20) NOT NULL,
+    ReceiptLinked VARCHAR2(20) NOT NULL,
+    CustomerType VARCHAR2(20) NOT NULL,
+    PersonID VARCHAR2(30) NOT NULL,
+    DeliveryID VARCHAR2(30) NOT NULL,
+    SupplierID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_item_pers FOREIGN KEY (PersonID) REFERENCES Person(PersonID),
+    CONSTRAINT fk_item_del FOREIGN KEY (DeliveryID) REFERENCES Delivery(DeliveryID),
+    CONSTRAINT fk_item_supp FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier(SupplierID)
+);
+
+CREATE TABLE Sales (
+    TransactionID    VARCHAR2(30) PRIMARY KEY,
+    Transaction_Num   VARCHAR2(20) NOT NULL UNIQUE,
+    Transaction_Type  VARCHAR2(20) NOT NULL,
+    TotalAmt          DECIMAL(10,2) NOT NULL,
+    Transaction_Date  DATE NOT NULL,
+    Payment_Method    VARCHAR2(20) NOT NULL,
+    DeliveryID        VARCHAR2(30) NOT NULL,
+    SupplierID        VARCHAR2(30) NOT NULL,
+    POID              VARCHAR2(30) NOT NULL,
+    ItemID            VARCHAR2(30) NOT NULL, 
+    CONSTRAINT fk_sales_del FOREIGN KEY (DeliveryID) REFERENCES Delivery(DeliveryID),
+    CONSTRAINT fk_sales_supp FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier(SupplierID),
+    CONSTRAINT fk_sales_po FOREIGN KEY (POID) REFERENCES Purchase_Order(POID),
+    CONSTRAINT fk_sales_item FOREIGN KEY (ItemID) REFERENCES Transaction_Item(ItemID)
+);
+
+CREATE TABLE Receipt (
+    ReceiptID VARCHAR2(30) PRIMARY KEY,
+    PaymentRef VARCHAR2(50) NOT NULL UNIQUE,
+    DiscountApplied DECIMAL(10,2),
+    HeaderNote VARCHAR2(255),
+    CurrencyType VARCHAR2(10) NOT NULL,
+    DuplicateStatus VARCHAR2(10) NOT NULL,
+    Footer_Notice VARCHAR2(255),
+    MerchantCode VARCHAR2(30) NOT NULL,
+    TransactionID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_rcpt_sales FOREIGN KEY (TransactionID) REFERENCES Sales(TransactionID)
+);
+
+
+CREATE TABLE Acc_Statement (
+    StatementID VARCHAR2(30) PRIMARY KEY,
+    AccountNo NUMBER NOT NULL UNIQUE,
+    Receiver VARCHAR2(30) NOT NULL,
+    StatementPeriod VARCHAR2(10) NOT NULL,
+    OpeningBal DECIMAL(10,2),
+    TotalDebit DECIMAL(10,2),
+    TotalCredit DECIMAL(10,2),
+    ClosingBal DECIMAL(10,2),
+    Signature VARCHAR2(20) NOT NULL,
+    PrintBatchCode VARCHAR2(20) NOT NULL,
+    POID VARCHAR2(30) NOT NULL,
+    OutletID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_stmt_po FOREIGN KEY (POID) REFERENCES Purchase_Order(POID),
+    CONSTRAINT fk_stmt_out FOREIGN KEY (OutletID) REFERENCES Retail_Outlet(OutletID)
+);
+
+CREATE TABLE Staff_Training (
+    RecordID VARCHAR2(30) PRIMARY KEY,
+    CertNo VARCHAR2(20) NOT NULL UNIQUE,
+    participation_Status VARCHAR2(30),
+    CourseName VARCHAR2(30) NOT NULL,
+    Completion_Date DATE NOT NULL,
+    Grade CHAR(1),
+    Trainer VARCHAR2(30) NOT NULL,
+    Topic VARCHAR2(40) NOT NULL,
+    Category VARCHAR2(30) NOT NULL,
+    TrainingCost NUMBER(10,2),
+    StatementID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_train_stmt FOREIGN KEY (StatementID) REFERENCES Acc_Statement(StatementID)
+);
+
+CREATE TABLE Product_Return (
+    ReturnID VARCHAR2(30) PRIMARY KEY,
+    Invoice_Ref VARCHAR2(20) NOT NULL,
+    Return_Method VARCHAR2(20) NOT NULL,
+    SealCondition VARCHAR2(20) NOT NULL,
+    StorageAction VARCHAR2(50) NOT NULL,
+    Reason VARCHAR2(80) NOT NULL,
+    RefundAmt NUMBER,
+    DigitalLog VARCHAR2(20) NOT NULL,
+    tankCondition VARCHAR2(30) NOT NULL,
+    Approval VARCHAR2(20),
+    OutletID VARCHAR2(30) NOT NULL,
+    PersonID VARCHAR2(30) NOT NULL,
+    ItemID VARCHAR2(30) NOT NULL,
+    ReceiptID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_ret_out FOREIGN KEY (OutletID) REFERENCES Retail_Outlet(OutletID),
+    CONSTRAINT fk_ret_pers FOREIGN KEY (PersonID) REFERENCES Person(PersonID),
+    CONSTRAINT fk_ret_item FOREIGN KEY (ItemID) REFERENCES Transaction_Item(ItemID),
+    CONSTRAINT fk_ret_rcpt FOREIGN KEY (ReceiptID) REFERENCES Receipt(ReceiptID)
+);
+
+CREATE TABLE Safety_Audit (
+    AuditID VARCHAR2(30) PRIMARY KEY,
+    ReportNo VARCHAR2(30) NOT NULL UNIQUE,
+    InspectorCompany VARCHAR2(100) NOT NULL,
+    EmergencyPlan VARCHAR2(20) NOT NULL,
+    SafetyOfficer VARCHAR2(100) NOT NULL,
+    Score NUMBER NOT NULL,
+    Hazards_Found VARCHAR2(255),
+    ActionPlan VARCHAR2(255),
+    FirstAidKit VARCHAR2(20) NOT NULL,
+    HoseCondition VARCHAR2(30) NOT NULL,
+    ReturnID VARCHAR2(30) NOT NULL,
+    AssetID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_aud_ret FOREIGN KEY (ReturnID) REFERENCES Product_Return(ReturnID),
+    CONSTRAINT fk_aud_asset FOREIGN KEY (AssetID) REFERENCES Operational_Asset(AssetID)
+);
+
+CREATE TABLE Feedback (
+    FeedbackID VARCHAR2(20) PRIMARY KEY,
+    CaseReference VARCHAR2(50) NOT NULL,
+    FeedbackType VARCHAR2(30) NOT NULL,
+    RatingScore NUMBER,
+    IssueCategory VARCHAR2(20) NOT NULL,
+    DocumentType VARCHAR2(30) NOT NULL,
+    Resolution_Status VARCHAR2(20),
+    SourceChannel VARCHAR2(20) NOT NULL,
+    Language_Used VARCHAR2(20) NOT NULL,
+    RepeatIssue NUMBER(1) DEFAULT 0,
+    AuditID VARCHAR2(30) NOT NULL,
+    SupplierID VARCHAR2(30) NOT NULL,
+    RecordID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_fb_aud FOREIGN KEY (AuditID) REFERENCES Safety_Audit(AuditID),
+    CONSTRAINT fk_fb_supp FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier(SupplierID),
+    CONSTRAINT fk_fb_train FOREIGN KEY (RecordID) REFERENCES Staff_Training(RecordID)
+);
+
+CREATE TABLE Promo_Campaign (
+    PromoID VARCHAR2(30) PRIMARY KEY,
+    CampaignName VARCHAR2(30) NOT NULL,
+    CouponCode VARCHAR2(20) UNIQUE,
+    PromoMaterial VARCHAR2(20),
+    TargetRegion VARCHAR2(30) NOT NULL,
+    DiscountValue VARCHAR2(10) NOT NULL,
+    MinSpend VARCHAR2(10) NOT NULL,
+    UsageLimit NUMBER,
+    Channel VARCHAR2(20) NOT NULL,
+    VoucherType VARCHAR2(20) NOT NULL,
+    ItemID VARCHAR2(30) NOT NULL,
+    StatementID VARCHAR2(30) NOT NULL,
+    TransactionID VARCHAR2(30) NOT NULL,
+    POID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_prm_po FOREIGN KEY (POID) REFERENCES Purchase_Order(POID),
+    CONSTRAINT fk_prm_itm FOREIGN KEY (ItemID) REFERENCES Transaction_Item(ItemID),
+    CONSTRAINT fk_prm_stmt FOREIGN KEY (StatementID) REFERENCES Acc_Statement(StatementID),
+    CONSTRAINT fk_prm_sale FOREIGN KEY (TransactionID) REFERENCES Sales(TransactionID)
+);
+
+CREATE TABLE Gas_Product (
+    GasID VARCHAR2(30) PRIMARY KEY,
+    SerialNo VARCHAR2(50) NOT NULL UNIQUE,
+    Brand VARCHAR2(30) NOT NULL,
+    WeightKG VARCHAR2(30) NOT NULL,
+    Material VARCHAR2(20),
+    SIRIM_No VARCHAR2(50) NOT NULL,
+    PaintColour VARCHAR2(20) NOT NULL,
+    CoatingType VARCHAR2(30),
+    Thickness_Grade VARCHAR2(20) NOT NULL,
+    CapType VARCHAR2(20),
+    TransactionID VARCHAR2(30) NOT NULL,
+    DeliveryID VARCHAR2(30) NOT NULL,
+    OutletID VARCHAR2(30) NOT NULL,
+    ItemID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_gas_sales FOREIGN KEY (TransactionID) REFERENCES Sales(TransactionID),
+    CONSTRAINT fk_gas_item FOREIGN KEY (ItemID) REFERENCES Transaction_Item(ItemID),
+    CONSTRAINT fk_gas_del FOREIGN KEY (DeliveryID) REFERENCES Delivery(DeliveryID),
+    CONSTRAINT fk_gas_out FOREIGN KEY (OutletID) REFERENCES Retail_Outlet(OutletID)
+);
+
+
+CREATE TABLE Invoice (
+    InvoiceID VARCHAR2(30) PRIMARY KEY,
+    SaleID VARCHAR2(30) NOT NULL UNIQUE,
+    InvoiceStatus VARCHAR2(20) NOT NULL,
+    PrintStatus VARCHAR2(20) NOT NULL,
+    TaxAmt DECIMAL(10,2) NOT NULL,
+    BillingStatus VARCHAR2(20) NOT NULL,
+    InvoiceType VARCHAR2(20) NOT NULL,
+    BillingCity VARCHAR2(50) NOT NULL,
+    DiscountAmt DECIMAL(10,2),
+    StampRequired VARCHAR2(5) NOT NULL,
+    TransactionID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_inv_sales FOREIGN KEY (TransactionID) REFERENCES Sales(TransactionID)
+);
+
+CREATE TABLE Staff_Employee (
+    StaffID VARCHAR2(30) PRIMARY KEY,
+    StaffGrade VARCHAR2(20) NOT NULL UNIQUE,
+    Position VARCHAR2(50) NOT NULL,
+    Department VARCHAR2(50) NOT NULL,
+    Job_Title VARCHAR2(50) NOT NULL,
+    AssignedVehicle VARCHAR2(20) NOT NULL,
+    EmploymentStatus VARCHAR2(20) NOT NULL,
+    Salary DECIMAL(10,2) NOT NULL,
+    WorkShift VARCHAR2(20) NOT NULL,
+    Training_CertNo VARCHAR2(20),
+    OutletID VARCHAR2(30) NOT NULL,
+    PersonID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_staff_out FOREIGN KEY (OutletID) REFERENCES Retail_Outlet(OutletID),
+    CONSTRAINT fk_staff_pers FOREIGN KEY (PersonID) REFERENCES Person(PersonID)
+);
+
+CREATE TABLE Forklift_Asset (
+    ForkliftID VARCHAR2(30) PRIMARY KEY,
+    EngineNo VARCHAR2(20) NOT NULL UNIQUE,
+    ModelType VARCHAR2(30) NOT NULL,
+    Capacity DECIMAL(10,2),
+    FuelType VARCHAR2(20) NOT NULL,
+    AssetBrand VARCHAR2(50) NOT NULL,
+    Tyre_Type VARCHAR2(20),
+    SeatMaterial VARCHAR2(20),
+    ParkZone VARCHAR2(30),
+    BrakeCondition VARCHAR2(30) NOT NULL,
+    OutletID VARCHAR2(30) NOT NULL,
+    AssetID VARCHAR2(30) NOT NULL,
+    CONSTRAINT fk_fork_out FOREIGN KEY (OutletID) REFERENCES Retail_Outlet(OutletID),
+    CONSTRAINT fk_fork_asset FOREIGN KEY (AssetID) REFERENCES Operational_Asset(AssetID)
+);
+
+-- EXPLOSION TABLES
+CREATE TABLE Gas_Product_Operational_Asset (
+    GasID VARCHAR2(30) NOT NULL,
+    AssetID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_gp_op_asset PRIMARY KEY (GasID, AssetID),
+    CONSTRAINT fk_gpoa_gas FOREIGN KEY (GasID) REFERENCES Gas_Product (GasID),
+    CONSTRAINT fk_gpoa_asset FOREIGN KEY (AssetID) REFERENCES Operational_Asset (AssetID)
+);
+prompt Gas_Product_Operational_Asset created;
+
+CREATE TABLE Gas_Product_Person (
+    GasID VARCHAR2(30) NOT NULL,
+    PersonID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_gp_person PRIMARY KEY (GasID, PersonID),
+    CONSTRAINT fk_gpp_gas FOREIGN KEY (GasID) REFERENCES Gas_Product (GasID),
+    CONSTRAINT fk_gpp_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID)
+);
+prompt Gas_Product_Person created;
+
+
+CREATE TABLE Gas_Product_Supplier (
+    GasID VARCHAR2(30) NOT NULL,
+    SupplierID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_gp_supplier PRIMARY KEY (GasID, SupplierID),
+    CONSTRAINT fk_gps_gas FOREIGN KEY (GasID) REFERENCES Gas_Product (GasID),
+    CONSTRAINT fk_gps_supplier FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier (SupplierID)
+);
+prompt Gas_Product_Supplier created;
+CREATE TABLE Gas_Product_Return (
+    GasID VARCHAR2(30) NOT NULL,
+    ReturnID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_gp_return PRIMARY KEY (GasID, ReturnID),
+    CONSTRAINT fk_gpr_gas FOREIGN KEY (GasID) REFERENCES Gas_Product (GasID),
+    CONSTRAINT fk_gpr_return FOREIGN KEY (ReturnID) REFERENCES Product_Return (ReturnID)
+);
+prompt Gas_Product_Return created;
+
+CREATE TABLE Sales_Statement (
+    TransactionID VARCHAR2(30) NOT NULL,
+    StatementID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_sales_statement PRIMARY KEY (TransactionID, StatementID),
+    CONSTRAINT fk_ss_sales FOREIGN KEY (TransactionID) REFERENCES Sales (TransactionID),
+    CONSTRAINT fk_ss_stmt FOREIGN KEY (StatementID) REFERENCES Acc_Statement (StatementID)
+);
+prompt Sales_Statement created;
+
+CREATE TABLE Sales_Person (
+    TransactionID VARCHAR2(30) NOT NULL,
+    PersonID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_sales_person PRIMARY KEY (TransactionID, PersonID),
+    CONSTRAINT fk_sp_sales FOREIGN KEY (TransactionID) REFERENCES Sales (TransactionID),
+    CONSTRAINT fk_sp_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID)
+);
+prompt Sales_Person created;
+
+CREATE TABLE Person_Delivery (
+    PersonID VARCHAR2(30) NOT NULL,
+    DeliveryID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_person_delivery PRIMARY KEY (PersonID, DeliveryID),
+    CONSTRAINT fk_pd_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID),
+    CONSTRAINT fk_pd_delivery FOREIGN KEY (DeliveryID) REFERENCES Delivery (DeliveryID)
+);
+prompt Person_Delivery created;
+
+CREATE TABLE Person_Promo (
+    PersonID VARCHAR2(30) NOT NULL,
+    PromoID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_person_promo PRIMARY KEY (PersonID, PromoID),
+    CONSTRAINT fk_pp_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID),
+    CONSTRAINT fk_pp_promo FOREIGN KEY (PromoID) REFERENCES Promo_Campaign (PromoID)
+);
+prompt Person_Promo created;
+CREATE TABLE Person_Outlet (
+    PersonID VARCHAR2(30) NOT NULL,
+    OutletID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_person_outlet PRIMARY KEY (PersonID, OutletID),
+    CONSTRAINT fk_po_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID),
+    CONSTRAINT fk_po_outlet FOREIGN KEY (OutletID) REFERENCES Retail_Outlet (OutletID)
+);
+prompt Person_Outlet created;
+
+CREATE TABLE Staff_Employee_Forklift (
+    StaffID VARCHAR2(30) NOT NULL,
+    ForkliftID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_staff_forklift PRIMARY KEY (StaffID, ForkliftID),
+    CONSTRAINT fk_sef_staff FOREIGN KEY (StaffID) REFERENCES Staff_Employee (StaffID),
+    CONSTRAINT fk_sef_fork FOREIGN KEY (ForkliftID) REFERENCES Forklift_Asset (ForkliftID)
+);
+prompt Staff_Employee_Forklift created;
+
+CREATE TABLE Person_Feedback (
+    PersonID VARCHAR2(30) NOT NULL,
+    FeedbackID VARCHAR2(20) NOT NULL UNIQUE,
+    CONSTRAINT pk_person_feedback PRIMARY KEY (PersonID, FeedbackID),
+    CONSTRAINT fk_pf_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID),
+    CONSTRAINT fk_pf_feedback FOREIGN KEY (FeedbackID) REFERENCES Feedback (FeedbackID)
+);
+prompt Person_Feedback created;
+
+
+CREATE TABLE Person_Purchase_Order (
+    PersonID VARCHAR2(30) NOT NULL,
+    POID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_person_po PRIMARY KEY (PersonID, POID),
+    CONSTRAINT fk_ppo_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID),
+    CONSTRAINT fk_ppo_po FOREIGN KEY (POID) REFERENCES Purchase_Order (POID)
+);
+prompt Person_Purchase_Order created;
+
+
+CREATE TABLE Person_Acc_Statement (
+    PersonID VARCHAR2(30) NOT NULL,
+    StatementID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_person_statement PRIMARY KEY (PersonID, StatementID),
+    CONSTRAINT fk_pas_person FOREIGN KEY (PersonID) REFERENCES Person (PersonID),
+    CONSTRAINT fk_pas_stmt FOREIGN KEY (StatementID) REFERENCES Acc_Statement (StatementID)
+);
+prompt Person_Acc_Statement created;
+
+CREATE TABLE Outlet_Training (
+    OutletID VARCHAR2(30) NOT NULL UNIQUE,
+    RecordID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_outlet_training PRIMARY KEY (OutletID, RecordID),
+    CONSTRAINT fk_ot_outlet FOREIGN KEY (OutletID) REFERENCES Retail_Outlet (OutletID),
+    CONSTRAINT fk_ot_training FOREIGN KEY (RecordID) REFERENCES Staff_Training (RecordID)
+);
+prompt Outlet_Training created;
+
+
+CREATE TABLE Outlet_Feedback (
+    OutletID VARCHAR2(30) NOT NULL UNIQUE,
+    FeedbackID VARCHAR2(20) NOT NULL UNIQUE,
+    CONSTRAINT pk_outlet_feedback PRIMARY KEY (OutletID, FeedbackID),
+    CONSTRAINT fk_of_outlet FOREIGN KEY (OutletID) REFERENCES Retail_Outlet (OutletID),
+    CONSTRAINT fk_of_feedback FOREIGN KEY (FeedbackID) REFERENCES Feedback (FeedbackID)
+);
+prompt Outlet_Feedback created;
+
+CREATE TABLE Outlet_Promo_Campaign (
+    OutletID VARCHAR2(30) NOT NULL UNIQUE,
+    PromoID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_outlet_promo PRIMARY KEY (OutletID, PromoID),
+    CONSTRAINT fk_opc_outlet FOREIGN KEY (OutletID) REFERENCES Retail_Outlet (OutletID),
+    CONSTRAINT fk_opc_promo FOREIGN KEY (PromoID) REFERENCES Promo_Campaign (PromoID)
+);
+prompt Outlet_Promo_Campaign created;
+
+
+CREATE TABLE Outlet_Gas_Supplier (
+    OutletID VARCHAR2(30) NOT NULL UNIQUE,
+    SupplierID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_outlet_supplier PRIMARY KEY (OutletID, SupplierID),
+    CONSTRAINT fk_ogs_outlet FOREIGN KEY (OutletID) REFERENCES Retail_Outlet (OutletID),
+    CONSTRAINT fk_ogs_supplier FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier (SupplierID)
+);
+prompt Outlet_Gas_Supplier created;
+
+CREATE TABLE Outlet_Operational_Asset (
+    OutletID VARCHAR2(30) NOT NULL UNIQUE,
+    AssetID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_outlet_asset PRIMARY KEY (OutletID, AssetID),
+    CONSTRAINT fk_ooa_outlet FOREIGN KEY (OutletID) REFERENCES Retail_Outlet (OutletID),
+    CONSTRAINT fk_ooa_asset FOREIGN KEY (AssetID) REFERENCES Operational_Asset (AssetID)
+);
+prompt Outlet_Operational_Asset created;
+
+CREATE TABLE Promo_Campaign_Transaction (
+    PromoID VARCHAR2(30) NOT NULL UNIQUE,
+    ItemID VARCHAR2(30) NOT NULL UNIQUE,
+    CONSTRAINT pk_promo_transaction PRIMARY KEY (PromoID, ItemID),
+    CONSTRAINT fk_pct_promo FOREIGN KEY (PromoID) REFERENCES Promo_Campaign (PromoID),
+    CONSTRAINT fk_pct_item FOREIGN KEY (ItemID) REFERENCES Transaction_Item (ItemID)
+);
+prompt Promo_Campaign_Transaction created;
+
+
+CREATE TABLE Gas_Supplier_Statement (
+    SupplierID VARCHAR2(30) NOT NULL,
+    StatementID VARCHAR2(30) NOT NULL,
+    CONSTRAINT pk_supplier_statement PRIMARY KEY (SupplierID, StatementID),
+    CONSTRAINT fk_gss_supplier FOREIGN KEY (SupplierID) REFERENCES Gas_Supplier (SupplierID),
+    CONSTRAINT fk_gss_stmt FOREIGN KEY (StatementID) REFERENCES Acc_Statement (StatementID)
+);
+prompt Gas_Supplier_Statement created;
+
+
+
+prompt TABLE CREATION COMPLETE

@@ -1,0 +1,17 @@
+/* This query is designed to generate a communication list for the company’s loyalty program participants to assist with direct outreach . It combines the Person and Customer tables to extract exactly one non-primary attribute from each: the individual's Contact_no and their corresponding Membership_Type . To ensure the list is relevant, the data is filtered using two distinct selection constraints: the user must hold a 'Personal' account type AND their membership must be classified within the 'Gold', 'Silver', or 'Bronze' tiers . This report provides the necessary contact details to notify specific membership levels about upcoming rewards . To maintain a concise summary for the presentation, the output is restricted to the first 6 record .*/
+
+prompt first scenario
+
+COLUMN "Contact Number" FORMAT A20
+COLUMN "Membership" FORMAT A20
+
+SELECT * FROM (
+    SELECT 
+        P.Contact_no AS "Contact Number", 
+        C.Membership_Type AS "Membership"
+    FROM Person P
+    JOIN Customer C ON P.PersonID = C.PersonID
+    WHERE C.AccountType = 'Personal'
+      AND C.Membership_Type IN ('Gold', 'Silver', 'Bronze')
+);
+

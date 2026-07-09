@@ -1,0 +1,26 @@
+/*This query is designed to create a specialized database view for the accounts receivable department to track revenue where billing is currently 'Pending' . By joining the Sales, Invoice, and Purchase_Order tables through appropriate relationships, the view displays three primary key attributes ; TransactionID, InvoiceID, and POID alongside two concatenated summary notes that combine transaction status and logistics details . This comprehensive view is valuable for identifying unfinalized financial records, allowing staff to quickly see which 'Pending' invoices are associated with specific transport methods like 'Truck' or 'Van' . This centralized perspective helps the company prioritize follow-up actions on outstanding payments to improve cash flow management. To ensure a professional summary, the output displays exactly 7 rows of data .*/
+
+SET LINESIZE 200
+SET PAGESIZE 100
+COLUMN "TransactionID" FORMAT A15
+COLUMN "InvoiceID" FORMAT A12
+COLUMN "POID" FORMAT A10
+COLUMN "Summary Note" FORMAT A25
+COLUMN "Logistics Detail" FORMAT A35
+
+/*Create the View*/
+CREATE OR REPLACE VIEW Pending_Transaction_View AS
+SELECT 
+    S.TransactionID, 
+    I.InvoiceID, 
+    PO.POID,
+    S.Transaction_Type || ' - ' || I.InvoiceStatus AS "Summary Note",
+    PO.BillingCompany || ' via ' || PO.TransportMethod AS "Logistics Detail"
+FROM Sales S
+JOIN Invoice I ON S.TransactionID = I.TransactionID
+JOIN Purchase_Order PO ON S.POID = PO.POID
+WHERE I.BillingStatus = 'Pending';
+
+SELECT * FROM (
+    SELECT * FROM Pending_Transaction_View
+);

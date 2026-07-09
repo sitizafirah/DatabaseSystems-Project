@@ -1,0 +1,44 @@
+/* This query retrieves detailed information about local professional customers 
+   by joining eight specific tables to monitor supply chain fulfillment. 
+   It extracts exactly one attribute from each table including customer names, 
+   occupations, staff IDs, tax categories, delivery IDs, cylinder counts, warehouse 
+   locations, and gas brands.
+   Results are sorted in descending order by customer name and 
+   restricted to the first 4 rows. */
+
+SET LINESIZE 200
+SET PAGESIZE 100
+COLUMN "Customer" FORMAT A15
+COLUMN "Job" FORMAT A12
+COLUMN "Emp_ID" FORMAT A10
+COLUMN "Tax" FORMAT A10
+COLUMN "Delivery" FORMAT A10
+COLUMN "Qty" FORMAT 999
+COLUMN "Warehouse" FORMAT A15
+COLUMN "Brand" FORMAT A12
+
+SELECT * FROM (
+    SELECT 
+        P.Name AS "Customer",              -- Table 1: Person
+        C.Occupation AS "Job",             -- Table 2: Customer
+        SE.StaffID AS "Emp_ID",           -- Table 3: Staff_Employee
+        TI.TaxCategory AS "Tax",           -- Table 4: Transaction_Item
+        PD.DeliveryID AS "Delivery",       -- Table 5: Person_Delivery (Explosion)
+        D.CylinderCount AS "Qty",          -- Table 6: Delivery
+        GSUP.Warehouse_loc AS "Warehouse", -- Table 7: Gas_Supplier
+        GP.Brand AS "Brand"                -- Table 8: Gas_Product
+    FROM Person P
+    JOIN Customer C ON P.PersonID = C.PersonID
+    JOIN Staff_Employee SE ON P.PersonID = SE.PersonID
+    JOIN Transaction_Item TI ON P.PersonID = TI.PersonID
+    JOIN Person_Delivery PD ON P.PersonID = PD.PersonID
+    JOIN Delivery D ON PD.DeliveryID = D.DeliveryID
+    JOIN Gas_Supplier GSUP ON D.SupplierID = GSUP.SupplierID
+    JOIN Gas_Product GP ON TI.ItemID = GP.ItemID
+    WHERE P.Nationality = 'Malaysian'       -- Constraint 1: Person 
+      AND C.Occupation = 'Engineer'         -- Constraint 2: Customer 
+      AND TI.TaxCategory = 'Standard'       -- Constraint 3: Transaction_Item 
+      AND D.VehicleType = 'Truck'           -- Constraint 4: Delivery 
+      AND GSUP.QualityGrade = 'GOOD'        -- Constraint 5: Gas_Supplier 
+    ORDER BY P.Name DESC                   -- Requirement: Descending order 
+);

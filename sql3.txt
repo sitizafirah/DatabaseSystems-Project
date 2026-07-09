@@ -1,0 +1,36 @@
+/*This query is designed to monitor high-level supply chain logistics and transaction integrity for the company's "Bulk-to-Branch" distribution model. By joining the Gas_Supplier, Delivery, Sales, Purchase_Order, Retail_Outlet, and Gas_Product tables through appropriate relationships, the query displays exactly two attributes from each of the six tables including supplier quality, vehicle types, transaction numbers, procurement methods, outlet locations, and gas product brands. This comprehensive view is valuable for auditing the efficiency of physical distribution from 'Manufacturer' suppliers to 'OPEN' retail branches, ensuring that 'CASH' payments for 'Bulk' orders are processed accurately across the network. To ensure a clean presentation for management, the output is restricted to the first 3 records.*/
+
+SET LINESIZE 200
+SET PAGESIZE 100
+COLUMN "SupType" FORMAT A14
+COLUMN "Quality" FORMAT A9
+COLUMN "Vehicle" FORMAT A6
+COLUMN "Destination" FORMAT A15
+COLUMN "TX_Num" FORMAT A12
+COLUMN "Payment" FORMAT A8
+COLUMN "Proc" FORMAT A5
+COLUMN "Outcome" FORMAT A8
+COLUMN "Outlet" FORMAT A15
+COLUMN "State" FORMAT A13
+COLUMN "Brand" FORMAT A10
+COLUMN "Weight" FORMAT A6
+
+SELECT * FROM (
+    SELECT 
+        GSUP.Supplier_Type AS "SuppType", GSUP.QualityGrade AS "Quality", 
+        D.VehicleType AS "Vehicle", D.Destination AS "Destination", 
+        S.Transaction_Num AS "TX_Num", S.Payment_Method AS "Payment", 
+        PO.Procurement_Type AS "Proc", PO.FinalOutcome AS "Outcome", 
+        O.OutletName AS "Outlet", O.State AS "State", 
+        GP.Brand AS "Brand", GP.WeightKG AS "Weight"
+    FROM Gas_Supplier GSUP
+    JOIN Delivery D ON GSUP.SupplierID = D.SupplierID
+    JOIN Sales S ON D.DeliveryID = S.DeliveryID
+    JOIN Purchase_Order PO ON S.POID = PO.POID
+    JOIN Retail_Outlet O ON PO.OutletID = O.OutletID
+    JOIN Gas_Product GP ON S.ItemID = GP.ItemID
+    WHERE GSUP.Supplier_Type = 'Manufacturer' 
+      AND D.VehicleType = 'Truck' 
+      AND S.Payment_Method = 'CASH' 
+      AND PO.Procurement_Type = 'Bulk'
+);

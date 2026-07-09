@@ -1,0 +1,517 @@
+prompt insert real 
+
+INSERT INTO Person VALUES ('101', 'Liam', '1-555-101', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('102', 'Lew Chen', '86-138-1234', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('103', 'Mateo Garcia', '34-612-345', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('104', 'Yun', '81-90-1122', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('105', 'Amar', '234-803-565', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('106', 'Afiq', '49-151-9988', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('107', 'Sofi', '39-333-7766', 'FEMALE', 'Malaysian');
+INSERT INTO Person VALUES ('108', 'Arjun Patel', '91-98450-11', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('109', 'Wan', '33-6-123456', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('110', 'Ivan', '7-900-555', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('111', 'Silva', '55-11-9876', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('112', 'Omar Haddad', '966-50-123', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('113', 'Hoon Kim', '82-10-4433', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('114', 'Elena', '380-67-111', 'FEMALE', 'Malaysian');
+INSERT INTO Person VALUES ('115', 'Noah Williams', '44-7700-900', 'MALE', 'British');
+INSERT INTO Person VALUES ('116', 'Fatima Zahra', '212-610-22', 'FEMALE', 'Moroccan');
+INSERT INTO Person VALUES ('117', 'Han', '31-6-1234', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('118', 'Mia Johansson', '46-70-123', 'FEMALE', 'Swedish');
+INSERT INTO Person VALUES ('119', 'Farid', '52-55-1234', 'MALE', 'Malaysian');
+INSERT INTO Person VALUES ('120', 'Zara Nguyen', '84-90-5555', 'FEMALE', 'Vietnamese');
+
+
+prompt
+INSERT INTO Retail_Outlet VALUES ('RETL-001', 'HT KL01', 'Sentral Gas', 'OPEN', 'Kuala Lumpur', 'W Persekutuan', 'High', 'Shop Lot', 'KL Sentral', 'BA');
+INSERT INTO Retail_Outlet VALUES ('RETL-002', 'RT-SAC2', 'Shah Alam Hub', 'OPEN', 'Shah Alam', 'Selangor', 'Medium', 'Warehouse', 'AEON Mall', 'Zone 1');
+INSERT INTO Retail_Outlet VALUES ('RETL-003', 'RT-3803', 'Southern Supply', 'OPEN', 'Johor Bahru', 'Johor', 'High', 'Industrial', 'CIQ Complex', 'Bunker B');
+INSERT INTO Retail_Outlet VALUES ('RETL-004', 'RT-P04', 'Pes Mart', 'CLOSED', 'Ipoh', 'Perak', 'Medium', 'Shop Lot', 'Ipoh Parade', 'Zone 2');
+INSERT INTO Retail_Outlet VALUES ('RETL-005', 'RE-ME05', 'Melaka Branch', 'OPEN', 'Melaka', 'Melaka', 'High', 'Heritage', 'Jonker St', 'Bunker C');
+INSERT INTO Retail_Outlet VALUES ('RETL-006', 'RT-PG06', 'Island Gas', 'OPEN', 'Georgetown', 'Penang', 'Medium', 'Shop Lot', 'Komtar', 'Zone 1');
+INSERT INTO Retail_Outlet VALUES ('RETL-007', 'RT-KUK7', 'East Coast HQ', 'OPEN', 'Kuantan', 'Pahang', 'High', 'Warehouse', 'Teluk Cempedak', 'BA');
+INSERT INTO Retail_Outlet VALUES ('RETL-008', 'RET-008', 'Borneo Depot', 'OPEN', 'Kota Kinabalu', 'Sabah', 'Medium', 'Industrial', 'Jesselton Pt', 'Zone 3');
+INSERT INTO Retail_Outlet VALUES ('RETL-009', 'RT-KU09', 'Sarawak Hub', 'OPEN', 'Kuching', 'Sarawak', 'High', 'Shop Lot', 'Waterfront', 'Bunker B');
+INSERT INTO Retail_Outlet VALUES ('RETL-010', 'RT-KB10', 'Kelantan Mart', 'CLOSED', 'Kota Bharu', 'Kelantan', 'Low', 'Shop Lot', 'Pasar Siti', 'KhatZone 1');
+
+prompt
+INSERT INTO Gas_Supplier VALUES ('GSUP-001', '001202001-M', 'Manufacturer', 'Tier 1', 'Active', 'GOOD', 'Port Klang', '03-77778888', 800122334, 'Weekly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-002', '201005-K', 'Distributor', 'Tier 2', 'Active', 'GOOD', 'Shah Alam', '03-11112222', 800155667, 'Bi-Weekly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-003', '202108-H', 'Distributor', 'Tier 1', 'Active', 'GOOD', 'Rawang', '03-33334444', 800199001, 'Monthly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-004', '201811-W', 'Distributor', 'Tier 3', 'On-Hold', 'GOOD', 'Subang', '03-55550066', 800244556, 'Weekly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-005', '202202-R', 'Manufacturer', 'Tier 1', 'Active', 'GOOD', 'Nilai', '03-99990000', 800311223, 'Bi-Weekly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-006', '006202003-L', 'Distributor', 'Tier 2', 'Active', 'GOOD', 'Kajang', '03-22223333', 800355442, 'Monthly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-007', '201712-T', 'Distributor', 'Tier 1', 'Active', 'GOOD', 'Sepang', '03-44445555', 800411889, 'Weekly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-008', '201910-Y', 'Distributor', 'Tier 3', 'Active', 'GOOD', 'Klang', '03-66667777', 800455221, 'Monthly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-009', '202101-W', 'Manufacturer', 'Tier 2', 'Active', 'GOOD', 'Ipoh', '03-88889999', 500511663, 'Bi-Weekly');
+INSERT INTO Gas_Supplier VALUES ('GSUP-010', '202204-N', 'Distributor', 'Tier 1', 'Active', 'GOOD', 'Batu Caves', '03-12123434', 800544882, 'Weekly');
+
+prompt
+INSERT INTO Operational_Asset VALUES ('ASSET-001', 'OP-9921', 'Active', 'High');
+INSERT INTO Operational_Asset VALUES ('ASSET-002', 'OP-9922', 'Maintenance', 'Medium');
+INSERT INTO Operational_Asset VALUES ('ASSET-003', 'OP-9923', 'Inactive', 'Low');
+INSERT INTO Operational_Asset VALUES ('ASSET-004', 'OP-9924', 'Maintenance', 'Low');
+INSERT INTO Operational_Asset VALUES ('ASSET-005', 'OP-9925', 'Active', 'High');
+INSERT INTO Operational_Asset VALUES ('ASSET-006', 'OP-9926', 'Active', 'Medium');
+INSERT INTO Operational_Asset VALUES ('ASSET-007', 'OP-9927', 'Active', 'Low');
+INSERT INTO Operational_Asset VALUES ('ASSET-008', 'OP-9928', 'Maintenance', 'Low');
+INSERT INTO Operational_Asset VALUES ('ASSET-009', 'OP-9929', 'Active', 'High');
+INSERT INTO Operational_Asset VALUES ('ASSET-010', 'OP-9930', 'Inactive', 'Medium');
+
+prompt
+INSERT INTO Customer VALUES ('CUST001', 'Personal', 'Gold', 1250, 'Bahasa Melayu', 'High', 4500.00, 'Engineer', 'Terrace', 'Social Media', '101');
+INSERT INTO Customer VALUES ('CUST002', 'Corporate', 'Silver', 800, 'English', 'Standard', 2100.00, 'Engineer', 'Condo', 'Word of Mouth', '102');
+INSERT INTO Customer VALUES ('CUST003', 'Personal', 'Bronze', 150, 'Tamil', 'Standard', 550.00, 'Engineer', 'Semi-D', 'Google Search', '103');
+INSERT INTO Customer VALUES ('CUST004', 'Corporate', 'Gold', 3200, 'Mandarin', 'High', 8900.00, 'Doctor', 'Villa', 'Newspaper', '104');
+INSERT INTO Customer VALUES ('CUST005', 'Personal', 'Silver', 450, 'Bahasa Melayu', 'Standard', 1200.00, 'Technician', 'Apartment', 'Referral', '105');
+INSERT INTO Customer VALUES ('CUST006', 'Personal', 'Gold', 2100, 'English', 'High', 5600.00, 'Engineer', 'Condo', 'Instagram', '106');
+INSERT INTO Customer VALUES ('CUST007', 'Personal', 'Bronze', 50, 'Bahasa Melayu', 'Standard', 300.00, 'Driver', 'Terrace', 'Walk-in', '107');
+INSERT INTO Customer VALUES ('CUST008', 'Personal', 'Silver', 950, 'English', 'Standard', 2800.00, 'Architect', 'Semi-D', 'Facebook', '108');
+INSERT INTO Customer VALUES ('CUST009', 'Corporate', 'Gold', 1800, 'Punjabi', 'High', 4100.00, 'Engineer', 'Terrace', 'Billboard', '109');
+INSERT INTO Customer VALUES ('CUST010', 'Corporate', 'Gold', 5000, 'Mandarin', 'High', 12500.00, 'Manager', 'Bungalow', 'Partner', '110');
+
+prompt
+INSERT INTO Delivery VALUES ('DEL-001', 'DO-501', 'High', 'Truck', 50, 'Signed', 'On Time', 700.00, 'Kuala Lumpur', 'Active', 'GSUP-001');
+INSERT INTO Delivery VALUES ('DEL-002', 'DO-502', 'Medium', 'Truck', 10, 'Photo', 'No Answer', 140.00, 'Shah Alam', 'Active', 'GSUP-002');
+INSERT INTO Delivery VALUES ('DEL-003', 'DO-503', 'Standard', 'Truck', 100, 'Signed', 'Guardhouse', 1400.00, 'Putrajaya', 'Inactive', 'GSUP-005');
+INSERT INTO Delivery VALUES ('DEL-004', 'DO-504', 'High', 'Truck', 45, 'E-Sign', 'Customer Away', 630.00, 'Petaling Jaya', 'Active', 'GSUP-001');
+INSERT INTO Delivery VALUES ('DEL-005', 'DO-505', 'Medium', 'Van', 12, 'Signed', 'Side Gate', 168.00, 'Subang Jaya', 'Active', 'GSUP-002');
+INSERT INTO Delivery VALUES ('DEL-006', 'DO-506', 'Standard', 'Truck', 55, 'Photo', 'Fast Delivery', 770.00, 'Cyberjaya', 'Active', 'GSUP-002');
+INSERT INTO Delivery VALUES ('DEL-007', 'DO-507', 'High', 'Van', 200, 'Signed', 'Bulk Drop', 2800.00, 'Klang', 'Inactive', 'GSUP-001');
+INSERT INTO Delivery VALUES ('DEL-008', 'DO-508', 'Standard', 'Van', 8, 'Signed', 'Near Porch', 112.00, 'Puchong', 'Active', 'GSUP-002');
+INSERT INTO Delivery VALUES ('DEL-009', 'DO-509', 'Medium', 'Truck', 40, 'E-Sign', 'Late Traffic', 560.00, 'Bangi', 'Active', 'GSUP-005');
+INSERT INTO Delivery VALUES ('DEL-010', 'DO-510', 'High', 'Van', 90, 'Signed', 'Ground Floor', 1260.00, 'Rawang', 'Active', 'GSUP-010');
+
+prompt
+INSERT INTO Purchase_Order VALUES ('PO-001', 9001, 'Tech Corp', 'Truck', 'Bulk', 'SUCCESS', 'Net 30', 'Email', 'Closed', 'RETL-001', 'CUST001', 'GSUP-001');
+INSERT INTO Purchase_Order VALUES ('PO-002', 9002, 'Mad', 'Van', 'Emergency', 'SUCCESS', 'COD', 'Phone', 'Coast', 'RETL-002', 'CUST002', 'GSUP-002');
+INSERT INTO Purchase_Order VALUES ('PO-003', 9003, 'Wel Holdings', 'Truck', 'Bulk', 'SUCCESS', 'Net 30', 'Portal', 'Closed', 'RETL-003', 'CUST003', 'GSUP-001');
+INSERT INTO Purchase_Order VALUES ('PO-004', 9004, 'Sarah A', 'Van', 'Standard', 'PARTIAL', 'Net 15', 'Email', 'Pending', 'RETL-004', 'CUST004', 'GSUP-003');
+INSERT INTO Purchase_Order VALUES ('PO-005', 9005, 'Sharin', 'Truck', 'Standard', 'SUCCESS', 'Net 30', 'Phone', 'Closed', 'RETL-005', 'CUST005', 'GSUP-001');
+INSERT INTO Purchase_Order VALUES ('PO-006', 9006, 'Ahmad', 'Van', 'Standard', 'SUCCESS', 'Net 15', 'N/A', 'Coast', 'RETL-006', 'CUST006', 'GSUP-001');
+INSERT INTO Purchase_Order VALUES ('PO-007', 9007, 'Kaur Nursing', 'Truck', 'Bulk', 'SUCCESS', 'COD', 'Portal', 'Closed', 'RETL-007', 'CUST007', 'GSUP-001');
+INSERT INTO Purchase_Order VALUES ('PO-008', 9008, 'Mad', 'Truck', 'Standard', 'SUCCESS', 'Net 15', 'Phone', 'Closed', 'RETL-008', 'CUST008', 'GSUP-001');
+INSERT INTO Purchase_Order VALUES ('PO-009', 9009, 'Tech Co', 'Van', 'Bulk', 'SUCCESS', 'Net 15', 'N/A', 'Closed', 'RETL-009', 'CUST009', 'GSUP-002');
+INSERT INTO Purchase_Order VALUES ('PO-010', 9010, 'Staff', 'Truck', 'Standard', 'CANCELLED', 'N/A', 'Portal', 'Closed', 'RETL-010', 'CUST010', 'GSUP-001');
+
+prompt
+INSERT INTO Transaction_Item VALUES ('ITEM-001', 1, 'Standard', 35, 1.00, 'None', 35.00, 'Single', 'RCPT-001', 'Individual', '101', 'DEL-001', 'GSUP-001');
+INSERT INTO Transaction_Item VALUES ('ITEM-002', 2, 'Wholesale', 2, 30.00, 'None', 15.00, 'Single', 'RCPT-002', 'Corporate', '102', 'DEL-001', 'GSUP-002');
+INSERT INTO Transaction_Item VALUES ('ITEM-003', 3, 'Standard', 32, 1.00, 'None', 32.00, 'Single', 'RCPT-003', 'Individual', '103', 'DEL-002', 'GSUP-003');
+INSERT INTO Transaction_Item VALUES ('ITEM-004', 4, 'Standard', 35, 1.00, 'None', 35.00, 'Single', 'RCPT-004', 'Individual', '104', 'DEL-002', 'GSUP-004');
+INSERT INTO Transaction_Item VALUES ('ITEM-005', 5, 'Standard', 30, 30.00, 'B', 900.00, 'Wholesale', 'RCPT-005', 'Corporate', '105', 'DEL-003', 'GSUP-005');
+INSERT INTO Transaction_Item VALUES ('ITEM-006', 6, 'Standard', 32, 1.00, 'None', 32.00, 'Single', 'RCPT-006', 'Individual', '106', 'DEL-003', 'GSUP-006');
+INSERT INTO Transaction_Item VALUES ('ITEM-007', 7, 'Standard', 35, 1.00, 'None', 35.00, 'Single', 'RCPT-007', 'Individual', '107', 'DEL-004', 'GSUP-007');
+INSERT INTO Transaction_Item VALUES ('ITEM-008', 8, 'Standard', 40, 30.00, 'B', 200.00, 'Wholesale', 'RCPT-008', 'Corporate', '108', 'DEL-004', 'GSUP-008');
+INSERT INTO Transaction_Item VALUES ('ITEM-009', 9, 'Standard', 32, 1.00, 'None', 32.00, 'Single', 'RCPT-009', 'Individual', '109', 'DEL-005', 'GSUP-009');
+INSERT INTO Transaction_Item VALUES ('ITEM-010', 10, 'Standard', 35, 1.00, 'None', 35.00, 'Single', 'RCPT-010', 'Individual', '110', 'DEL-005', 'GSUP-010');
+
+INSERT INTO Sales VALUES ('SALE-001', 'TR-2026-1001', 'SALE', 25.00, TO_DATE('2026-02-01', 'YYYY-MM-DD'), 'CASH', 'DEL-001', 'GSUP-001', 'PO-001','ITEM-001'); 
+INSERT INTO Sales VALUES ('SALE-002', 'TR-2026-1002', 'PURCHASE', 450.00, TO_DATE('2026-02-01', 'YYYY-MM-DD'), 'CASH', 'DEL-002', 'GSUP-002', 'PO-002','ITEM-002'); 
+INSERT INTO Sales VALUES ('SALE-003', 'TR-2026-1003', 'PURCHASE', 22.00, TO_DATE('2026-02-02', 'YYYY-MM-DD'), 'CASH', 'DEL-003', 'GSUP-005', 'PO-003','ITEM-003'); 
+INSERT INTO Sales VALUES ('SALE-004', 'TR-2026-1004', 'SALE', 35.00, TO_DATE('2026-02-02', 'YYYY-MM-DD'), 'CARD', 'DEL-004', 'GSUP-001', 'PO-004','ITEM-004'); 
+INSERT INTO Sales VALUES ('SALE-005', 'TR-2026-1005', 'PURCHASE', 900.00, TO_DATE('2026-02-03', 'YYYY-MM-DD'), 'CARD', 'DEL-005', 'GSUP-002', 'PO-005','ITEM-005'); 
+INSERT INTO Sales VALUES ('SALE-006', 'TR-2026-1006', 'SALE', 32.00, TO_DATE('2026-02-03', 'YYYY-MM-DD'), 'CASH', 'DEL-006', 'GSUP-002', 'PO-006','ITEM-006');
+INSERT INTO Sales VALUES ('SALE-007', 'TR-2026-1007', 'PURCHASE', 35.00, TO_DATE('2026-02-04', 'YYYY-MM-DD'), 'CASH', 'DEL-007', 'GSUP-001', 'PO-007','ITEM-007'); 
+INSERT INTO Sales VALUES ('SALE-008', 'TR-2026-1008', 'SALE', 1200.00, TO_DATE('2026-02-04', 'YYYY-MM-DD'), 'ONLINE BANKING', 'DEL-008', 'GSUP-002', 'PO-008','ITEM-008'); 
+INSERT INTO Sales VALUES ('SALE-009', 'TR-2026-1009', 'SALE', 32.00, TO_DATE('2026-02-05', 'YYYY-MM-DD'), 'CARD', 'DEL-009', 'GSUP-005', 'PO-009','ITEM-009'); 
+INSERT INTO Sales VALUES ('SALE-010', 'TR-2026-1010', 'SALE', 35.00, TO_DATE('2026-02-05', 'YYYY-MM-DD'), 'CASH', 'DEL-010', 'GSUP-010', 'PO-010','ITEM-010'); 
+INSERT INTO Sales VALUES ('SALE-011', 'TR-2026-1011', 'SALE', 45.00, TO_DATE('2026-02-06', 'YYYY-MM-DD'), 'CASH', 'DEL-001', 'GSUP-001', 'PO-001','ITEM-001');
+INSERT INTO Sales VALUES ('SALE-012', 'TR-2026-1012', 'PURCHASE', 320.00, TO_DATE('2026-02-06', 'YYYY-MM-DD'), 'CARD', 'DEL-002', 'GSUP-003', 'PO-002','ITEM-002');
+INSERT INTO Sales VALUES ('SALE-013', 'TR-2026-1013', 'SALE', 15.00, TO_DATE('2026-02-07', 'YYYY-MM-DD'), 'CARD', 'DEL-003', 'GSUP-001', 'PO-003','ITEM-003');
+INSERT INTO Sales VALUES ('SALE-014', 'TR-2026-1014', 'SALE', 500.00, TO_DATE('2026-02-07', 'YYYY-MM-DD'), 'ONLINE BANKING', 'DEL-004', 'GSUP-005', 'PO-004','ITEM-004');
+INSERT INTO Sales VALUES ('SALE-015', 'TR-2026-1015', 'PURCHASE', 60.00, TO_DATE('2026-02-08', 'YYYY-MM-DD'), 'CASH', 'DEL-005', 'GSUP-002', 'PO-005','ITEM-005');
+INSERT INTO Sales VALUES ('SALE-016', 'TR-2026-1016', 'SALE', 220.00, TO_DATE('2026-02-08', 'YYYY-MM-DD'), 'CARD', 'DEL-006', 'GSUP-004', 'PO-006','ITEM-006');
+INSERT INTO Sales VALUES ('SALE-017', 'TR-2026-1017', 'SALE', 85.00, TO_DATE('2026-02-09', 'YYYY-MM-DD'), 'ONLINE BANKING', 'DEL-007', 'GSUP-001', 'PO-007','ITEM-007');
+INSERT INTO Sales VALUES ('SALE-018', 'TR-2026-1018', 'PURCHASE', 110.00, TO_DATE('2026-02-09', 'YYYY-MM-DD'), 'CASH', 'DEL-008', 'GSUP-002', 'PO-008','ITEM-008');
+INSERT INTO Sales VALUES ('SALE-019', 'TR-2026-1019', 'SALE', 42.00, TO_DATE('2026-02-10', 'YYYY-MM-DD'), 'CARD', 'DEL-009', 'GSUP-005', 'PO-009','ITEM-009');
+INSERT INTO Sales VALUES ('SALE-020', 'TR-2026-1020', 'SALE', 95.00, TO_DATE('2026-02-10', 'YYYY-MM-DD'), 'ONLINE BANKING', 'DEL-010', 'GSUP-001', 'PO-010','ITEM-010');
+
+prompt
+INSERT INTO Receipt VALUES ('RCPT-001', 'REF-1001', 0, 'Thank You', 'MYR', 'ORIGINAL', 'Visit Again', '1882', 'SALE-001');
+INSERT INTO Receipt VALUES ('RCPT-002', 'REF-1002', 0, 'Paid', 'MYR', 'ORIGINAL', 'Visit Again', '475', 'SALE-002');
+INSERT INTO Receipt VALUES ('RCPT-003', 'REF-1003', 0, 'Thank You', 'MYR', 'ORIGINAL', 'Visit Again', '855', 'SALE-003');
+INSERT INTO Receipt VALUES ('RCPT-004', 'REF-1004', 0, 'Thank You', 'MYR', 'ORIGINAL', 'Visit Again', '215', 'SALE-004');
+INSERT INTO Receipt VALUES ('RCPT-005', 'REF-1005', 0, 'Paid', 'MYR', 'ORIGINAL', 'Visit Again', '1200', 'SALE-005');
+INSERT INTO Receipt VALUES ('RCPT-006', 'REF-1006', 0, 'Paid', 'MYR', 'ORIGINAL', 'Visit Again', '45', 'SALE-006');
+INSERT INTO Receipt VALUES ('RCPT-007', 'REF-1007', 0, 'Paid', 'MYR', 'ORIGINAL', 'Visit Again', '570', 'SALE-007');
+INSERT INTO Receipt VALUES ('RCPT-008', 'REF-1008', 0, 'Paid', 'MYR', 'ORIGINAL', 'Visit Again', '550', 'SALE-008');
+INSERT INTO Receipt VALUES ('RCPT-009', 'REF-1009', 0, 'Paid', 'MYR', 'ORIGINAL', 'Visit Again', '0', 'SALE-009');
+INSERT INTO Receipt VALUES ('RCPT-010', 'REF-1010', 0, 'Thank You', 'MYR', 'ORIGINAL', 'Visit Again', '125', 'SALE-010');
+
+prompt
+INSERT INTO Acc_Statement VALUES ('STMT-001', 8801, 'Ahmed Raza', 'Jan-26', 1, 120, 150, 100, 'Signed', 'PB-2025-A', 'PO-001', 'RETL-001');
+INSERT INTO Acc_Statement VALUES ('STMT-002', 8802, 'Sarah Lee', 'Jan-26', 150, 350, 100, 40, 'Signed', 'PB-2026-A', 'PO-002', 'RETL-002');
+INSERT INTO Acc_Statement VALUES ('STMT-003', 8803, 'Muttu Samy', 'Jan-26', 120, 420, 200, 420, 'Pending', 'PB-2026-B', 'PO-003', 'RETL-003');
+INSERT INTO Acc_Statement VALUES ('STMT-004', 8804, 'Mei Ling', 'Jan-26', 500, 100, 200, 100, 'Signed', 'PB-2025-A', 'PO-004','RETL-004');
+INSERT INTO Acc_Statement VALUES ('STMT-005', 8805, 'Hassan Ali', 'Jan-26', 1, 700, 700, 1, 'Signed', 'PB-2025-B', 'PO-005', 'RETL-005');
+INSERT INTO Acc_Statement VALUES ('STMT-006', 8806, 'Jessica Tan', 'Jan-26', 1, 920, 500, 400, 'Digital', 'PB-2025-C', 'PO-006', 'RETL-006');
+INSERT INTO Acc_Statement VALUES ('STMT-007', 8807, 'Zersal Allade', 'Jan-26', 1, 310, 310, 1, 'Signed', 'PB-2025-B', 'PO-007', 'RETL-007');
+INSERT INTO Acc_Statement VALUES ('STMT-008', 8808, 'David Tech', 'Jan-26', 200, 100, 100, 1, 'Signed', 'PB-2025-A', 'PO-008', 'RETL-008');
+INSERT INTO Acc_Statement VALUES ('STMT-009', 8809, 'Priya Kaur', 'Jan-26', 1, 150, 150, 1, 'Signed', 'PB-2026-C', 'PO-009', 'RETL-009');
+INSERT INTO Acc_Statement VALUES ('STMT-010', 8810, 'Chang Wei', 'Jan-26', 100, 300, 200, 240, 'Signed', 'PB-2025-A', 'PO-010', 'RETL-010');
+
+prompt
+INSERT INTO Staff_Training VALUES ('TRNG-001', 'C-9901', 'COMPLETED', 'Safety Ops', TO_DATE('2025-05-10', 'YYYY-MM-DD'), 'A', 'Dr. Azman', 'Fire Safety', 'Compliance', 450.00, 'STMT-001');
+INSERT INTO Staff_Training VALUES ('TRNG-002', 'C-9902', 'COMPLETED', 'Sales Pro', TO_DATE('2025-12-06', 'YYYY-MM-DD'), 'B', 'Ms. Clara', 'CRM Usage', 'Soft Skill', 300, 'STMT-002');
+INSERT INTO Staff_Training VALUES ('TRNG-003', 'C-9903', 'COMPLETED', 'Tech Maintenance', TO_DATE('2025-07-15', 'YYYY-MM-DD'), 'B', 'Mr. Loga', 'Valve Repair', 'Technical', 550, 'STMT-003');
+INSERT INTO Staff_Training VALUES ('TRNG-004', 'C-9904', 'ON GOING', 'Leadership', TO_DATE('2025-08-20', 'YYYY-MM-DD'), 'A', 'Mr. Steven', 'Team Mgmt', 'Management', 800, 'STMT-004');
+INSERT INTO Staff_Training VALUES ('TRNG-005', 'C-9905', 'COMPLETED', 'Digital Mktg', TO_DATE('2025-05-25', 'YYYY-MM-DD'), 'B', 'Ms. S', 'Ads Design', 'Skill-Up', 400, 'STMT-005');
+INSERT INTO Staff_Training VALUES ('TRNG-006', 'C-9906', 'COMPLETED', 'Finance Ethics', TO_DATE('2025-06-30', 'YYYY-MM-DD'), 'A', 'Mr. Wong', 'Audit Prep', 'Compliance', 250, 'STMT-006');
+INSERT INTO Staff_Training VALUES ('TRNG-007', 'C-9907', 'COMPLETED', 'First Aid', TO_DATE('2025-07-05', 'YYYY-MM-DD'), 'C', 'Red Cross', 'Emergency', 'Safety', 150, 'STMT-007');
+INSERT INTO Staff_Training VALUES ('TRNG-008', 'C-9908', 'COMPLETED', 'HR Policies', TO_DATE('2025-08-10', 'YYYY-MM-DD'), 'C', 'Ms. Maya', 'Hiring Law', 'Admin', 200, 'STMT-008');
+INSERT INTO Staff_Training VALUES ('TRNG-009', 'C-9909', 'COMPLETED', 'Logistics IQ', TO_DATE('2025-09-15', 'YYYY-MM-DD'), 'B', 'Mr. Ravi', 'Route Opt', 'Technical', 500, 'STMT-009');
+INSERT INTO Staff_Training VALUES ('TRNG-010', 'C-9910', 'COMPLETED', 'Admin Tools', TO_DATE('2025-10-01', 'YYYY-MM-DD'), 'A', 'Ms. Jane', 'Excel Expert', 'Software', 350, 'STMT-010');
+
+prompt
+INSERT INTO Product_Return VALUES ('RET-001', 'INV-001', 'Inspect', 'Broken', 'Scrap', 'Wrong Size', 450, 'LOG-A1', 'Good', 'APPROVED', 'RETL-001', '101', 'ITEM-001', 'RCPT-001');
+INSERT INTO Product_Return VALUES ('RET-002', 'INV-002', 'Inspect', 'Damaged', 'Pending', 'Wrong Size', 200, 'LOG-A2', 'Damaged', 'PENDING', 'RETL-002', '102', 'ITEM-002', 'RCPT-002');
+INSERT INTO Product_Return VALUES ('RET-003', 'INV-003', 'Flexible', 'Small', 'Restock', 'Cylinder', 72, 'LOG-A3', 'Good', 'APPROVED', 'RETL-003', '103', 'ITEM-003', 'RCPT-003');
+INSERT INTO Product_Return VALUES ('RET-004', 'INV-004', 'Pick', 'N/A', 'Restock', 'Wrong Size', 80, 'N/A', 'Good', 'APPROVED', 'RETL-004', '104', 'ITEM-004', 'RCPT-004');
+INSERT INTO Product_Return VALUES ('RET-005', 'INV-005', 'Pick-off', 'Broken', 'Scrap', 'Valve Issue', 27, 'LOG-A5', 'Dented', 'APPROVED', 'RETL-005', '105', 'ITEM-005', 'RCPT-005');
+INSERT INTO Product_Return VALUES ('RET-006', 'INV-006', 'Picking', 'N/A', 'Restock', 'Wrong Blend', 30, 'LOG-A6', 'Good', 'APPROVED', 'RETL-006', '106', 'ITEM-006', 'RCPT-006');
+INSERT INTO Product_Return VALUES ('RET-007', 'INV-007', 'Pick', 'N/A', 'Restock', 'N/A', 20, 'LOG-A7', 'Good', 'APPROVED', 'RETL-007', '107', 'ITEM-007', 'RCPT-007');
+INSERT INTO Product_Return VALUES ('RET-008', 'INV-008', 'Inspect', 'N/A', 'N/A', 'N/A', 30, 'N/A', 'N/A', 'REJECTED', 'RETL-008', '108', 'ITEM-008', 'RCPT-008');
+INSERT INTO Product_Return VALUES ('RET-009', 'INV-009', 'N/A', 'N/A', 'Restock', 'Wrong Size', 27, 'LOG-A8', 'Good', 'APPROVED', 'RETL-009', '109', 'ITEM-009', 'RCPT-009');
+INSERT INTO Product_Return VALUES ('RET-010', 'INV-010', 'Pick', 'Small', 'Restock', 'N/A', 54, 'LOG-B1', 'Good', 'REJECTED', 'RETL-010', '110', 'ITEM-010', 'RCPT-010');
+
+prompt
+INSERT INTO Safety_Audit VALUES ('AUD-001', 'RPT-101', 'SafeGuard Inc', 'Level 1', 'Farid Kamil', 95, 'None', 'None', 'Updated', 'Excellent', 'RET-001', 'ASSET-001');
+INSERT INTO Safety_Audit VALUES ('AUD-002', 'RPT-102', 'SafeGuard Inc', 'Level 1', 'Nora Danish', 88, 'Minor Leak', 'Gasket Repl', 'Updated', 'Good', 'RET-002', 'ASSET-002');
+INSERT INTO Safety_Audit VALUES ('AUD-003', 'RPT-103', 'SecureCheck', 'Level 2', 'Shaheizy Sam', 75, 'Blocked Exit', 'Clear Path', 'Expired', 'Good', 'RET-003', 'ASSET-003');
+INSERT INTO Safety_Audit VALUES ('AUD-004', 'RPT-104', 'SafeGuard Inc', 'Level 1', 'Fazura Sharif', 92, 'None', 'None', 'Updated', 'Fair', 'RET-004', 'ASSET-004');
+INSERT INTO Safety_Audit VALUES ('AUD-005', 'RPT-105', 'SecureCheck', 'Level 1', 'Diana Danielle', 81, 'Loose Valve', 'Tighten', 'Updated', 'Excellent', 'RET-005', 'ASSET-005');
+INSERT INTO Safety_Audit VALUES ('AUD-006', 'RPT-106', 'SafeGuard Inc', 'Level 2', 'Maya Karin', 90, 'None', 'None', 'Updated', 'Excellent', 'RET-006', 'ASSET-006');
+INSERT INTO Safety_Audit VALUES ('AUD-007', 'RPT-107', 'SecureCheck', 'Level 1', 'Zizan Razak', 68, 'Rusty Tank', 'Scrap Tank', 'Expired', 'Needs Cleaning', 'RET-007', 'ASSET-007');
+INSERT INTO Safety_Audit VALUES ('AUD-008', 'RPT-108', 'SafeGuard Inc', 'Level 1', 'Remy Ishak', 85, 'None', 'None', 'Updated', 'Good', 'RET-008', 'ASSET-008');
+INSERT INTO Safety_Audit VALUES ('AUD-009', 'RPT-109', 'SecureCheck', 'Level 2', 'Aaron Aziz', 79, 'Fire Ext', 'Refill', 'Updated', 'Fair', 'RET-009', 'ASSET-009');
+INSERT INTO Safety_Audit VALUES ('AUD-010', 'RPT-110', 'SafeGuard Inc', 'Level 1', 'Bront Palarae', 94, 'None', 'None', 'Updated', 'Excellent', 'RET-010', 'ASSET-010');
+
+prompt
+INSERT INTO Feedback VALUES ('FDBK-001', 'CASE-BRZ', 'Complaint', 4, 'Delivery', 'Form', 'CLOSED', 'Website', 'Malay', 0, 'AUD-001', 'GSUP-001', 'TRNG-001');
+INSERT INTO Feedback VALUES ('FDBK-002', 'CASE-002', 'Praise', 5, 'Service', 'N/A', 'OPEN', 'N/A', 'N/A', 0, 'AUD-002', 'GSUP-002', 'TRNG-002');
+INSERT INTO Feedback VALUES ('FDBK-003', 'CASE-003', 'Pending', 3, 'Service', 'N/A', 'OPEN', 'Phone', 'English', 1, 'AUD-003', 'GSUP-001', 'TRNG-004');
+INSERT INTO Feedback VALUES ('FDBK-004', 'CASE-NIS', 'N/A', 0, 'Service', 'N/A', 'OPEN', 'App', 'English', 0, 'AUD-004', 'GSUP-002', 'TRNG-005');
+INSERT INTO Feedback VALUES ('FDBK-005', 'CASE-005', 'N/A', 0, 'Service', 'N/A', 'OPEN', 'N/A', 'N/A', 1, 'AUD-005', 'GSUP-003', 'TRNG-006');
+INSERT INTO Feedback VALUES ('FDBK-006', 'CASE-006', 'N/A', 0, 'Service', 'N/A', 'OPEN', 'N/A', 'N/A', 0, 'AUD-006', 'GSUP-004', 'TRNG-007');
+INSERT INTO Feedback VALUES ('FDBK-007', 'CASE-MU', 'Complaint', 3, 'Packaging', 'N/A', 'OPEN', 'Facebook', 'N/A', 0, 'AUD-007', 'GSUP-005', 'TRNG-008');
+INSERT INTO Feedback VALUES ('FDBK-008', 'CASE-008', 'N/A', 0, 'Service', 'N/A', 'OPEN', 'Phone', 'N/A', 1, 'AUD-008', 'GSUP-006', 'TRNG-009');
+INSERT INTO Feedback VALUES ('FDBK-009', 'CASE-009', 'N/A', 2, 'Packaging', 'N/A', 'OPEN', 'N/A', 'Tamil', 0, 'AUD-009', 'GSUP-007', 'TRNG-010');
+INSERT INTO Feedback VALUES ('FDBK-010', 'CASE-010', 'N/A', 0, 'Service', 'N/A', 'OPEN', 'N/A', 'N/A', 1, 'AUD-010', 'GSUP-008', 'TRNG-001');
+
+
+prompt
+INSERT INTO Promo_Campaign VALUES ('PRM-001', 'Raya Special', 'RAYA2026', 'Digital', 'Selangor', 'RM10', 'RM100', 0, 'WhatsApp', 'Rebate', 'ITEM-001', 'STMT-001', 'SALE-001', 'PO-001');
+INSERT INTO Promo_Campaign VALUES ('PRM-002', 'New Year', 'NEW-Y', 'Print', 'N/A', 'RM5', 'RM60', 2, 'Facebook', 'Discount', 'ITEM-004', 'STMT-004', 'SALE-004', 'PO-004');
+INSERT INTO Promo_Campaign VALUES ('PRM-003', 'Loyalty Plus', 'LOYALTY', 'Digital', 'Selangor', 'RM5', 'RM30', 0, 'SNS', 'Voucher', 'ITEM-003', 'STMT-002', 'SALE-003', 'PO-001');
+INSERT INTO Promo_Campaign VALUES ('PRM-004', 'Flash Sale', 'FLASH10', 'Digital', 'Penang', '10%', 'RM80', 1, 'Instagram', 'Discount', 'ITEM-008', 'STMT-006', 'SALE-006', 'PO-008');
+INSERT INTO Promo_Campaign VALUES ('PRM-005', 'N/A', 'REP', 'Digital', 'K', 'RM8', 'RM40', 3, 'Email', 'Credit', 'ITEM-005', 'STMT-008', 'SALE-005', 'PO-005');
+INSERT INTO Promo_Campaign VALUES ('PRM-006', 'Anniversary', 'HAPPY2', 'Print', 'Perk', 'RM20', 'RM200', 0, 'Direct Mail', 'Seasonal', 'ITEM-008', 'STMT-008', 'SALE-006', 'PO-005');
+INSERT INTO Promo_Campaign VALUES ('PRM-007', 'Welcome', 'HELLO', 'Digital', 'Kedah', 'RM5', 'RM10', 0, 'App', 'Gift Card', 'ITEM-007', 'STMT-010', 'SALE-007', 'PO-003');
+INSERT INTO Promo_Campaign VALUES ('PRM-008', 'Weekend', 'WEEKEND', 'Digital', 'Melaka', 'N/A', 'RM50', 0, 'WhatsApp', 'Discount', 'ITEM-008', 'STMT-009', 'SALE-008', 'PO-007');
+INSERT INTO Promo_Campaign VALUES ('PRM-009', 'Go Green', 'GREEN12', 'Digital', 'Pahang', 'RM12', 'RM120', 0, 'N/A', 'Rebate', 'ITEM-010', 'STMT-001', 'SALE-010', 'PO-001');
+INSERT INTO Promo_Campaign VALUES ('PRM-010', 'Bulk Save', 'BULK30', 'Digital', 'Johor', '15%', 'RM500', 0, 'Email', 'B2B', 'ITEM-002', 'STMT-010', 'SALE-010', 'PO-003');
+
+prompt
+INSERT INTO Gas_Product VALUES ('GAS001', 'SN-9901', 'Petronas', 12, 'MS 830:2013', 'Screw', 'Steel', 'Green', 'Anti-Rust', 'Grade A', 'SALE-001', 'DEL-001', 'RETL-001', 'ITEM-001');
+
+INSERT INTO Gas_Product VALUES ('GAS002', 'SN-9902', 'Petronas', 14, 'MS 830:2013', 'Snap-on', 'Steel', 'Green', 'Anti-Rust', 'Grade A', 'SALE-002', 'DEL-002', 'RETL-002', 'ITEM-002');
+
+INSERT INTO Gas_Product VALUES ('GAS003', 'SN-8801', 'MiraGas', 12, 'MS 830:2013', 'Screw', 'Steel', 'Yellow', 'Powder', 'Grade B', 'SALE-003', 'DEL-003', 'RETL-003', 'ITEM-003');
+
+INSERT INTO Gas_Product VALUES ('GAS004', 'SN-7701', 'Solar', 10, 'MS 830:2013', 'Snap-on', 'Steel', 'Blue', 'Epoxy', 'Grade B', 'SALE-004', 'DEL-004', 'RETL-004', 'ITEM-004');
+
+INSERT INTO Gas_Product VALUES ('GAS005', 'SN-6601', 'BHPGas', 14, 'MS 830:2013', 'Screw', 'Steel', 'Orange', 'Anti-Rust', 'Grade A', 'SALE-005', 'DEL-005', 'RETL-005', 'ITEM-005');
+
+INSERT INTO Gas_Product VALUES ('GAS006', 'SN-9903', 'Petronas', 12, 'MS 830:2013', 'Snap-on', 'Steel', 'Green', 'Anti-Rust', 'Grade A', 'SALE-006', 'DEL-006', 'RETL-006', 'ITEM-006');
+
+INSERT INTO Gas_Product VALUES ('GAS007', 'SN-8802', 'MiraGas', 14, 'MS 830:2013', 'Screw', 'Steel', 'Yellow', 'Powder', 'Grade B', 'SALE-007', 'DEL-007', 'RETL-007', 'ITEM-007');
+
+INSERT INTO Gas_Product VALUES ('GAS008', 'SN-7702', 'Solar', 12, 'MS 830:2013', 'Snap-on', 'Steel', 'Blue', 'Epoxy', 'Grade B', 'SALE-008', 'DEL-008', 'RETL-008', 'ITEM-008');
+
+INSERT INTO Gas_Product VALUES ('GAS009', 'SN-6602', 'BHPGas', 10, 'MS 830:2013', 'Screw', 'Steel', 'Orange', 'Anti-Rust', 'Grade A', 'SALE-009', 'DEL-009', 'RETL-009', 'ITEM-009');
+
+INSERT INTO Gas_Product VALUES ('GAS010', 'SN-9904', 'Petronas', 14, 'MS 830:2013', 'Snap-on', 'Steel', 'Green', 'Anti-Rust', 'Grade A', 'SALE-010', 'DEL-010', 'RETL-010', 'ITEM-010');
+
+prompt
+INSERT INTO Invoice VALUES ('INV-001', 'SALE-001', 'Pending', 'Printed', 27.00, 'Pending', 'Standard', 'Kuala Lumpur', 0.00, 'No', 'SALE-001');
+INSERT INTO Invoice VALUES ('INV-002', 'SALE-002', 'Issued', 'Printed', 27.00, 'Cleared', 'Standard', 'Kuala Lumpur', 0.00, 'No', 'SALE-002');
+INSERT INTO Invoice VALUES ('INV-003', 'SALE-003', 'Issued', 'Printed', 72.00, 'Pending', 'Standard', 'Johor Bahru', 0.00, 'No', 'SALE-003');
+INSERT INTO Invoice VALUES ('INV-004', 'SALE-004', 'Issued', 'Printed', 54.00, 'Pending', 'Standard', 'Ipoh', 0.00, 'No', 'SALE-004');
+INSERT INTO Invoice VALUES ('INV-005', 'SALE-005', 'Pending', 'Digital', 54.00, 'Unpaid', 'Bulk', 'Ipoh', 10.00, 'Yes', 'SALE-005');
+INSERT INTO Invoice VALUES ('INV-006', 'SALE-006', 'Issued', 'Printed', 27.00, 'Pending', 'Standard', 'Melaka', 0.00, 'No', 'SALE-006');
+INSERT INTO Invoice VALUES ('INV-007', 'SALE-007', 'Issued', 'Printed', 27.00, 'Unpaid', 'Standard', 'Kuantan', 0.00, 'No', 'SALE-007');
+INSERT INTO Invoice VALUES ('INV-008', 'SALE-008', 'Pending', 'Printed', 72.00, 'Pending', 'Standard', 'Johor Bahru', 0.00, 'No', 'SALE-008');
+INSERT INTO Invoice VALUES ('INV-009', 'SALE-009', 'Issued', 'Printed', 27.00, 'Pending', 'Standard', 'Kuching', 0.00, 'No', 'SALE-009');
+INSERT INTO Invoice VALUES ('INV-010', 'SALE-010', 'Issued', 'Printed', 54.00, 'Pending', 'Bulk', 'Ipoh', 10.00, 'Yes', 'SALE-010');
+
+prompt
+INSERT INTO Staff_Employee VALUES ('STAFF001', 'GR01', 'Manager', 'Operations', 'Ops Lead', 'WX-888', 'Active', 6500, 'MORNING', 'CERT-9001', 'RETL-001', '101');
+INSERT INTO Staff_Employee VALUES ('STAFF002', 'GR02', 'Executive', 'Sales', 'Sales Rep', 'VAA-123', 'Active', 4200, 'MORNING', 'CERT-0002', 'RETL-002', '102');
+INSERT INTO Staff_Employee VALUES ('STAFF003', 'GR03', 'Technician', 'IT Support', 'Sys Admin', 'N/A', 'Active', 5500, 'NIGHT', 'CERT-0003', 'RETL-003', '103');
+INSERT INTO Staff_Employee VALUES ('STAFF004', 'GR04', 'Supervisor', 'Logistics', 'Fleet Lead', '800-55', 'Active', 6200, 'MORNING', 'CERT-9904', 'RETL-004', '104');
+INSERT INTO Staff_Employee VALUES ('STAFF005', 'GR05', 'Executive', 'Marketing', 'Creator', 'N/A', 'Active', 3800, 'MORNING', 'CERT-9005', 'RETL-005', '105');
+INSERT INTO Staff_Employee VALUES ('STAFF006', 'GR06', 'Manager', 'Finance', 'Accountant', 'N/A', 'Active', 7500, 'MORNING', 'CERT-9006', 'RETL-006', '106');
+INSERT INTO Staff_Employee VALUES ('STAFF007', 'GR07', 'Technician', 'Maintenance', 'Electrician', 'WC0-90', 'Active', 4000, 'NIGHT', 'CERT-9007', 'RETL-007', '107');
+INSERT INTO Staff_Employee VALUES ('STAFF008', 'GR08', 'Executive', 'HR', 'Recruiter', 'N/A', 'Active', 2800, 'MORNING', 'CERT-9008', 'RETL-008', '108');
+INSERT INTO Staff_Employee VALUES ('STAFF009', 'GR09', 'Supervisor', 'Sales', 'Area Lead', 'JPH-44', 'Active', 6000, 'NIGHT', 'CERT-9009', 'RETL-009', '109');
+INSERT INTO Staff_Employee VALUES ('STAFF010', 'GR10', 'Supervisor', 'Sales', 'Area Lead', 'PH-442', 'Active', 6800, 'MORNING', 'CERT-4009', 'RETL-010', '110'); 
+
+prompt
+INSERT INTO Forklift_Asset VALUES ('FORK-001', 'ENG-X1', 'Reach Truck', 2.5, 'Electric', 'Toyota', 'Solid', 'Leather', 'Zone A', 'Excellent', 'RETL-001', 'ASSET-001');  
+INSERT INTO Forklift_Asset VALUES ('FORK-002', 'ENG-X2', 'Counterbalance', 3.0, 'Diesel', 'Mitsubishi', 'Pneumatic', 'Vinyl', 'Zone B', 'Good', 'RETL-002', 'ASSET-002');  
+INSERT INTO Forklift_Asset VALUES ('FORK-003', 'ENG-X3', 'Pallet Jack', 1.5, 'Electric', 'Jungheinrich', 'Polyurethane', 'N/A', 'Zone C', 'Excellent', 'RETL-003', 'ASSET-003');  
+INSERT INTO Forklift_Asset VALUES ('FORK-004', 'ENG-X4', 'Side Loader', 4.0, 'LPG', 'Hyster', 'Solid', 'Vinyl', 'Zone A', 'Fair', 'RETL-004', 'ASSET-004');  
+INSERT INTO Forklift_Asset VALUES ('FORK-005', 'ENG-X5', 'Rough Terrain', 5.0, 'Diesel', 'JCB', 'Pneumatic', 'Fabric', 'Zone D', 'Good', 'RETL-005', 'ASSET-005');  
+INSERT INTO Forklift_Asset VALUES ('FORK-006', 'ENG-X6', 'Reach Truck', 2.5, 'Electric', 'Toyota', 'Solid', 'Leather', 'Zone B', 'Excellent', 'RETL-006', 'ASSET-006');  
+INSERT INTO Forklift_Asset VALUES ('FORK-007', 'ENG-X7', 'Counterbalance', 2.0, 'Electric', 'Yale', 'Solid', 'Vinyl', 'Zone C', 'Fair', 'RETL-007', 'ASSET-007');  
+INSERT INTO Forklift_Asset VALUES ('FORK-008', 'ENG-X8', 'Order Picker', 1.0, 'Electric', 'Crown', 'Polyurethane', 'N/A', 'Zone A', 'Good', 'RETL-008', 'ASSET-008');  
+INSERT INTO Forklift_Asset VALUES ('FORK-009', 'ENG-X9', 'Telescopic', 4.5, 'Diesel', 'Manitou', 'Pneumatic', 'Fabric', 'Zone D', 'Excellent', 'RETL-009', 'ASSET-009');  
+INSERT INTO Forklift_Asset VALUES ('FORK-010', 'ENG-X10', 'Pallet Jack', 1.5, 'Manual', 'Noblelift', 'Polyurethane', 'N/A', 'Zone C', 'Good', 'RETL-010', 'ASSET-010'); 
+
+prompt 	insert data explosion table
+
+-- 1. Gas_Product_Operational_Asset
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS001', 'ASSET-001');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS002', 'ASSET-002');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS003', 'ASSET-003');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS004', 'ASSET-004');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS005', 'ASSET-005');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS006', 'ASSET-006');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS007', 'ASSET-007');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS008', 'ASSET-008');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS009', 'ASSET-009');
+INSERT INTO Gas_Product_Operational_Asset VALUES ('GAS010', 'ASSET-010');
+
+-- 2. Gas_Product_Person
+INSERT INTO Gas_Product_Person VALUES ('GAS001', '101');
+INSERT INTO Gas_Product_Person VALUES ('GAS002', '102');
+INSERT INTO Gas_Product_Person VALUES ('GAS003', '103');
+INSERT INTO Gas_Product_Person VALUES ('GAS004', '104');
+INSERT INTO Gas_Product_Person VALUES ('GAS005', '105');
+INSERT INTO Gas_Product_Person VALUES ('GAS006', '106');
+INSERT INTO Gas_Product_Person VALUES ('GAS007', '107');
+INSERT INTO Gas_Product_Person VALUES ('GAS008', '108');
+INSERT INTO Gas_Product_Person VALUES ('GAS009', '109');
+INSERT INTO Gas_Product_Person VALUES ('GAS010', '110');
+
+-- 3. Gas_Product_Supplier
+INSERT INTO Gas_Product_Supplier VALUES ('GAS001', 'GSUP-001');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS002', 'GSUP-002');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS003', 'GSUP-003');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS004', 'GSUP-004');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS005', 'GSUP-005');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS006', 'GSUP-006');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS007', 'GSUP-007');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS008', 'GSUP-008');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS009', 'GSUP-009');
+INSERT INTO Gas_Product_Supplier VALUES ('GAS010', 'GSUP-010');
+
+-- 4. Gas_Product_Return
+INSERT INTO Gas_Product_Return VALUES ('GAS001', 'RET-001');
+INSERT INTO Gas_Product_Return VALUES ('GAS002', 'RET-002');
+INSERT INTO Gas_Product_Return VALUES ('GAS003', 'RET-003');
+INSERT INTO Gas_Product_Return VALUES ('GAS004', 'RET-004');
+INSERT INTO Gas_Product_Return VALUES ('GAS005', 'RET-005');
+INSERT INTO Gas_Product_Return VALUES ('GAS006', 'RET-006');
+INSERT INTO Gas_Product_Return VALUES ('GAS007', 'RET-007');
+INSERT INTO Gas_Product_Return VALUES ('GAS008', 'RET-008');
+INSERT INTO Gas_Product_Return VALUES ('GAS009', 'RET-009');
+INSERT INTO Gas_Product_Return VALUES ('GAS010', 'RET-010');
+
+-- 5. Sales_Statement
+INSERT INTO Sales_Statement VALUES ('SALE-001', 'STMT-001');
+INSERT INTO Sales_Statement VALUES ('SALE-002', 'STMT-002');
+INSERT INTO Sales_Statement VALUES ('SALE-003', 'STMT-003');
+INSERT INTO Sales_Statement VALUES ('SALE-004', 'STMT-004');
+INSERT INTO Sales_Statement VALUES ('SALE-005', 'STMT-005');
+INSERT INTO Sales_Statement VALUES ('SALE-006', 'STMT-006');
+INSERT INTO Sales_Statement VALUES ('SALE-007', 'STMT-007');
+INSERT INTO Sales_Statement VALUES ('SALE-008', 'STMT-008');
+INSERT INTO Sales_Statement VALUES ('SALE-009', 'STMT-009');
+INSERT INTO Sales_Statement VALUES ('SALE-010', 'STMT-010');
+
+-- 6. Sales_Person
+INSERT INTO Sales_Person VALUES ('SALE-001', '101');
+INSERT INTO Sales_Person VALUES ('SALE-002', '102');
+INSERT INTO Sales_Person VALUES ('SALE-003', '103');
+INSERT INTO Sales_Person VALUES ('SALE-004', '104');
+INSERT INTO Sales_Person VALUES ('SALE-005', '105');
+INSERT INTO Sales_Person VALUES ('SALE-006', '106');
+INSERT INTO Sales_Person VALUES ('SALE-007', '107');
+INSERT INTO Sales_Person VALUES ('SALE-008', '108');
+INSERT INTO Sales_Person VALUES ('SALE-009', '109');
+INSERT INTO Sales_Person VALUES ('SALE-010', '110');
+
+-- 7. Person_Delivery
+INSERT INTO Person_Delivery VALUES ('101', 'DEL-001');
+INSERT INTO Person_Delivery VALUES ('102', 'DEL-002');
+INSERT INTO Person_Delivery VALUES ('103', 'DEL-003');
+INSERT INTO Person_Delivery VALUES ('104', 'DEL-004');
+INSERT INTO Person_Delivery VALUES ('105', 'DEL-005');
+INSERT INTO Person_Delivery VALUES ('106', 'DEL-006');
+INSERT INTO Person_Delivery VALUES ('107', 'DEL-007');
+INSERT INTO Person_Delivery VALUES ('108', 'DEL-008');
+INSERT INTO Person_Delivery VALUES ('109', 'DEL-009');
+INSERT INTO Person_Delivery VALUES ('110', 'DEL-010');
+
+-- 8. Person_Promo
+INSERT INTO Person_Promo VALUES ('101', 'PRM-001');
+INSERT INTO Person_Promo VALUES ('102', 'PRM-003');
+INSERT INTO Person_Promo VALUES ('103', 'PRM-008');
+INSERT INTO Person_Promo VALUES ('104', 'PRM-002');
+INSERT INTO Person_Promo VALUES ('105', 'PRM-005');
+INSERT INTO Person_Promo VALUES ('106', 'PRM-004');
+INSERT INTO Person_Promo VALUES ('107', 'PRM-007');
+INSERT INTO Person_Promo VALUES ('108', 'PRM-006');
+INSERT INTO Person_Promo VALUES ('109', 'PRM-009');
+INSERT INTO Person_Promo VALUES ('110', 'PRM-010');
+
+-- 9. Person_Outlet
+INSERT INTO Person_Outlet VALUES ('101', 'RETL-001');
+INSERT INTO Person_Outlet VALUES ('102', 'RETL-002');
+INSERT INTO Person_Outlet VALUES ('103', 'RETL-009');
+INSERT INTO Person_Outlet VALUES ('104', 'RETL-004');
+INSERT INTO Person_Outlet VALUES ('105', 'RETL-008');
+INSERT INTO Person_Outlet VALUES ('106', 'RETL-006');
+INSERT INTO Person_Outlet VALUES ('107', 'RETL-010');
+INSERT INTO Person_Outlet VALUES ('108', 'RETL-005');
+INSERT INTO Person_Outlet VALUES ('109', 'RETL-007');
+INSERT INTO Person_Outlet VALUES ('110', 'RETL-003');
+
+-- 10. Staff_Employee_Forklift
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF001', 'FORK-001');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF002', 'FORK-002');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF003', 'FORK-003');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF004', 'FORK-004');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF005', 'FORK-005');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF006', 'FORK-006');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF007', 'FORK-007');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF008', 'FORK-008');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF009', 'FORK-009');
+INSERT INTO Staff_Employee_Forklift VALUES ('STAFF010', 'FORK-010');
+
+-- 11. Person_Feedback
+INSERT INTO Person_Feedback VALUES ('101', 'FDBK-001');
+INSERT INTO Person_Feedback VALUES ('101', 'FDBK-002');
+INSERT INTO Person_Feedback VALUES ('103', 'FDBK-003');
+INSERT INTO Person_Feedback VALUES ('104', 'FDBK-004');
+INSERT INTO Person_Feedback VALUES ('105', 'FDBK-005');
+INSERT INTO Person_Feedback VALUES ('106', 'FDBK-006');
+INSERT INTO Person_Feedback VALUES ('107', 'FDBK-007');
+INSERT INTO Person_Feedback VALUES ('108', 'FDBK-008');
+INSERT INTO Person_Feedback VALUES ('109', 'FDBK-009');
+INSERT INTO Person_Feedback VALUES ('110', 'FDBK-010');
+
+-- 12. Person_Purchase_Order
+INSERT INTO Person_Purchase_Order VALUES ('101', 'PO-001');
+INSERT INTO Person_Purchase_Order VALUES ('102', 'PO-002');
+INSERT INTO Person_Purchase_Order VALUES ('103', 'PO-003');
+INSERT INTO Person_Purchase_Order VALUES ('104', 'PO-004');
+INSERT INTO Person_Purchase_Order VALUES ('105', 'PO-005');
+INSERT INTO Person_Purchase_Order VALUES ('106', 'PO-006');
+INSERT INTO Person_Purchase_Order VALUES ('107', 'PO-007');
+INSERT INTO Person_Purchase_Order VALUES ('108', 'PO-008');
+INSERT INTO Person_Purchase_Order VALUES ('109', 'PO-009');
+INSERT INTO Person_Purchase_Order VALUES ('110', 'PO-010');
+
+-- 13. Person_Acc_Statement
+INSERT INTO Person_Acc_Statement VALUES ('101', 'STMT-001');
+INSERT INTO Person_Acc_Statement VALUES ('102', 'STMT-002');
+INSERT INTO Person_Acc_Statement VALUES ('103', 'STMT-003');
+INSERT INTO Person_Acc_Statement VALUES ('104', 'STMT-004');
+INSERT INTO Person_Acc_Statement VALUES ('105', 'STMT-005');
+INSERT INTO Person_Acc_Statement VALUES ('106', 'STMT-006');
+INSERT INTO Person_Acc_Statement VALUES ('107', 'STMT-007');
+INSERT INTO Person_Acc_Statement VALUES ('108', 'STMT-008');
+INSERT INTO Person_Acc_Statement VALUES ('109', 'STMT-009');
+INSERT INTO Person_Acc_Statement VALUES ('110', 'STMT-010');
+
+-- 14. Outlet_Training
+INSERT INTO Outlet_Training VALUES ('RETL-001', 'TRNG-001');
+INSERT INTO Outlet_Training VALUES ('RETL-002', 'TRNG-002');
+INSERT INTO Outlet_Training VALUES ('RETL-003', 'TRNG-003');
+INSERT INTO Outlet_Training VALUES ('RETL-004', 'TRNG-004');
+INSERT INTO Outlet_Training VALUES ('RETL-005', 'TRNG-005');
+INSERT INTO Outlet_Training VALUES ('RETL-006', 'TRNG-006');
+INSERT INTO Outlet_Training VALUES ('RETL-007', 'TRNG-007');
+INSERT INTO Outlet_Training VALUES ('RETL-008', 'TRNG-008');
+INSERT INTO Outlet_Training VALUES ('RETL-009', 'TRNG-009');
+INSERT INTO Outlet_Training VALUES ('RETL-010', 'TRNG-010');
+
+-- 15. Outlet_Feedback
+INSERT INTO Outlet_Feedback VALUES ('RETL-001', 'FDBK-001');
+INSERT INTO Outlet_Feedback VALUES ('RETL-002', 'FDBK-002');
+INSERT INTO Outlet_Feedback VALUES ('RETL-003', 'FDBK-003');
+INSERT INTO Outlet_Feedback VALUES ('RETL-004', 'FDBK-004');
+INSERT INTO Outlet_Feedback VALUES ('RETL-005', 'FDBK-005');
+INSERT INTO Outlet_Feedback VALUES ('RETL-006', 'FDBK-006');
+INSERT INTO Outlet_Feedback VALUES ('RETL-007', 'FDBK-007');
+INSERT INTO Outlet_Feedback VALUES ('RETL-008', 'FDBK-008');
+INSERT INTO Outlet_Feedback VALUES ('RETL-009', 'FDBK-009');
+INSERT INTO Outlet_Feedback VALUES ('RETL-010', 'FDBK-010');
+
+-- 16. Outlet_Promo_Campaign
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-001', 'PRM-001');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-002', 'PRM-002');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-003', 'PRM-003');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-004', 'PRM-004');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-005', 'PRM-005');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-006', 'PRM-006');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-007', 'PRM-007');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-008', 'PRM-008');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-009', 'PRM-009');
+INSERT INTO Outlet_Promo_Campaign VALUES ('RETL-010', 'PRM-010');
+
+-- 17. Outlet_Gas_Supplier
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-001', 'GSUP-001');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-002', 'GSUP-002');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-003', 'GSUP-003');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-004', 'GSUP-004');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-005', 'GSUP-005');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-006', 'GSUP-006');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-007', 'GSUP-007');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-008', 'GSUP-008');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-009', 'GSUP-009');
+INSERT INTO Outlet_Gas_Supplier VALUES ('RETL-010', 'GSUP-010');
+
+-- 18. Outlet_Operational_Asset
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-001', 'ASSET-001');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-002', 'ASSET-002');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-003', 'ASSET-003');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-004', 'ASSET-004');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-005', 'ASSET-005');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-006', 'ASSET-006');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-007', 'ASSET-007');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-008', 'ASSET-008');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-009', 'ASSET-009');
+INSERT INTO Outlet_Operational_Asset VALUES ('RETL-010', 'ASSET-010');
+
+-- 19. Promo_Campaign_Transaction
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-001', 'ITEM-001');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-002', 'ITEM-002');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-003', 'ITEM-003');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-004', 'ITEM-004');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-005', 'ITEM-005');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-006', 'ITEM-006');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-007', 'ITEM-007');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-008', 'ITEM-008');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-009', 'ITEM-009');
+INSERT INTO Promo_Campaign_Transaction VALUES ('PRM-010', 'ITEM-010');
+
+-- 20. Gas_Supplier_Statement
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-001', 'STMT-001');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-002', 'STMT-002');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-003', 'STMT-003');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-004', 'STMT-004');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-005', 'STMT-005');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-006', 'STMT-006');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-007', 'STMT-007');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-008', 'STMT-008');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-009', 'STMT-009');
+INSERT INTO Gas_Supplier_Statement VALUES ('GSUP-010', 'STMT-010');
+
+COMMIT;
+prompt ALL 40 TABLES POPULATED;
+commit;
+
